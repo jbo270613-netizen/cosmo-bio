@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmo | Bio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg1: #050510;
+            --bg2: #0d0224;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --accent: #bd34ff;
+            --accent2: #3bc6ff;
+            --text: #ffffff;
+            --radius: 18px;
+            --shadow: 0 0 25px rgba(0, 0, 0, 0.45);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(160deg, var(--bg1), var(--bg2)), url('Gemini_Generated_Image_5o45wu5o45wu5o45.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            display: flex;
+            justify-content: center;
+            padding: 90px 20px 40px; /* extra top padding so profile picture won't be clipped */
+            color: var(--text);
+        }
+
+        .bio-wrapper {
+            width: 100%;
+            max-width: 520px;
+            padding: 28px 28px 36px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(18px);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: visible; /* allow PFP to overflow without being cut */
+            animation: fadeUp 1.2s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Neon grid lines */
+        .bio-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(255,255,255,0.03) 0px,
+                rgba(255,255,255,0.03) 1px,
+                transparent 1px,
+                transparent 40px
+            );
+            pointer-events: none;
+            border-radius: var(--radius);
+        }
+
+        .pfp {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--accent);
+            box-shadow: 0 0 25px var(--accent);
+            display: block;
+            margin: -60px auto 8px; /* less negative so it doesn't get cut on small screens */
+            background: #000;
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2em;
+            margin-top: 0;
+            color: var(--accent2);
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-top: -6px;
+            margin-bottom: 18px;
+            opacity: 0.9;
+            font-size: 1.02em;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.05em;
+            color: var(--accent);
+            margin: 18px 0 8px;
+            border-left: 4px solid var(--accent2);
+            padding-left: 10px;
+        }
+
+        .bio-text {
+            opacity: 0.9;
+            line-height: 1.65;
+            margin: 0 0 6px;
+        }
+
+        .links-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 6px 0 0;
+        }
+
+        .link-item a {
+            display: block; /* prevent overlap by occupying full width */
+            text-decoration: none;
+            color: var(--text);
+            padding: 12px;
+            font-weight: 700;
+            text-align: center;
+            border-radius: 12px;
+            border: 2px solid var(--accent);
+            background: rgba(255,255,255,0.04);
+            transition: 0.18s;
+            white-space: nowrap; /* avoid multi-line wrapping that can cause visual shift */
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .link-item a:hover {
+            background: var(--accent);
+            box-shadow: 0 0 20px var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .audio-player {
+            background: rgba(255,255,255,0.06);
+            border: 2px solid var(--accent2);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        audio { width: 100%; }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8em;
+            opacity: 0.65;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 420px) {
+            body { padding: 40px 12px 30px; }
+            .bio-wrapper { padding: 20px; }
+            .pfp { width: 110px; height: 110px; margin: -70px auto 8px; }
+            h1 { font-size: 1.6em; }
+            .link-item a { font-size: 0.95em; padding: 10px; }
+        }
+
+        @media (min-width: 900px) {
+            .bio-wrapper { max-width: 580px; }
+            .pfp { width: 160px; height: 160px; margin: -100px auto 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bio-wrapper">
+
+        <img class="pfp" src="824b4ae1-9e55-47a9-bda8-158ea3f6be74.jpg" alt="Profile Picture" />
+
+        <h1>COSMO</h1>
+        <p class="tagline">Creator • Developer • Explorer</p>
+
+        <h2 class="section-title">WHO I AM</h2>
+        <p class="bio-text">
+            I'm Cosmo — a digital creator who blends code, art, and imagination.
+            I build indie games, craft immersive visuals, and explore new creative technologies.
+            Every project is a universe, and I'm here to make as many as I can.
+        </p>
+        <p class="bio-text"><strong>Status:</strong> Gamer</p>
+
+        <h2 class="section-title">LINKS</h2>
+        <ul class="links-list">
+            <li class="link-item"><a href="https://discord.com/users/1402973103377617019" target="_blank" title="Discord">Discord</a></li>
+            <li class="link-item"><a href="https://www.youtube.com/@hvn_cosmo" target="_blank" title="YouTube">YouTube</a></li>
+            <li class="link-item"><a href="mailto:youremail@example.com" title="Email">Email</a></li>
+        </ul>
+
+        <h2 class="section-title">NOW PLAYING</h2>
+        <div class="audio-player">
+            <p style="margin: 0 0 8px; font-weight: 700;">Lukrembo - Rose 🎶</p>
+            <audio controls loop>
+                <source src="Song.mp3" type="audio/mpeg" />
+            </audio>
+        </div>
+
+        <div class="footer">Cosmo • Neon Astral Bio • Crafted Uniquely</div>
+    </div>
+
+</body>
+</html>
